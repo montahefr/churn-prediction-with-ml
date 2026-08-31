@@ -5,8 +5,9 @@ from fastapi.staticfiles import StaticFiles
 
 import joblib
 import numpy as np
+from pathlib import Path
 
-
+BASE_DIR = Path(__file__).resolve().parent
 # =========================================================
 # FASTAPI APPLICATION
 # =========================================================
@@ -22,7 +23,7 @@ app = FastAPI(
 # TEMPLATES
 # =========================================================
 
-templates = Jinja2Templates(directory="templates")
+templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 
 # =========================================================
@@ -31,18 +32,15 @@ templates = Jinja2Templates(directory="templates")
 
 app.mount(
     "/static",
-    StaticFiles(directory="static"),
+    StaticFiles(directory=BASE_DIR / "static"),
     name="static"
 )
-
 
 # =========================================================
 # LOAD MODEL AND SCALER
 # =========================================================
-
-scaler = joblib.load("scaler.pkl")
-model = joblib.load("model.pkl")
-
+scaler = joblib.load(BASE_DIR / "scaler.pkl")
+model = joblib.load(BASE_DIR / "model.pkl")
 
 # =========================================================
 # HOME PAGE
